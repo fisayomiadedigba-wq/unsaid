@@ -1,5 +1,5 @@
 const BREVO_API_KEY = import.meta.env.VITE_BREVO_API_KEY || ''
-const BREVO_SENDER_EMAIL = import.meta.env.VITE_BREVO_SENDER_EMAIL || 'noreply@unsaid.com'
+const BREVO_SENDER_EMAIL = import.meta.env.VITE_BREVO_SENDER_EMAIL || 'noreply@spill.com'
 
 export async function sendEmail({
   to,
@@ -20,7 +20,7 @@ export async function sendEmail({
         'api-key': BREVO_API_KEY
       },
       body: JSON.stringify({
-        sender: { email: BREVO_SENDER_EMAIL, name: 'Unsaid' },
+        sender: { email: BREVO_SENDER_EMAIL, name: 'SPILL' },
         to: [to],
         subject,
         htmlContent,
@@ -39,12 +39,12 @@ export async function sendEmail({
 export async function sendWelcomeEmail(email: string, name: string) {
   return sendEmail({
     to: { email, name },
-    subject: 'Welcome to Unsaid',
+    subject: 'Welcome to SPILL',
     htmlContent: `
-      <h2>Welcome to Unsaid, ${name}</h2>
+      <h2>Welcome to SPILL, ${name}</h2>
       <p>You've found a safe space for the things left unsaid.</p>
       <p>Your words matter here. Take your time, share when you're ready.</p>
-      <p>With kindness,<br>The Unsaid Team</p>
+      <p>With kindness,<br>The SPILL Team</p>
     `
   })
 }
