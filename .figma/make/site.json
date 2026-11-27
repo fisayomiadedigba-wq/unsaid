@@ -1,0 +1,10 @@
+{
+  "description": "Share anonymous text and image confessions, explore threaded comments, manage posts and profiles, and customize notifications and theme settings.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

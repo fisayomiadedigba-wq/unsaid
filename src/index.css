@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'DM Sans', sans-serif;
+  --font-serif: 'Lora', Georgia, serif;
+}
+
+@layer base {
+  body { font-family: var(--font-sans); }
+  button, select { cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: 0.6; }
+  [data-theme] {
+    --bg: #f8f7f4;
+    --sidebar: #f3f1ec;
+    --card: #fffefa;
+    --ink: #302f2c;
+    --muted: #77726a;
+    --line: #e7e3dc;
+    --accent: #b74334;
+    --redwash: #f3e5df;
+    --hover: #eeece6;
+    --tag: #f2efe9;
+    --note: #efe8db;
+    --subtle: #fbfaf7;
+  }
+  [data-theme='dark'] {
+    --bg: #1e211f;
+    --sidebar: #1a1d1b;
+    --card: #272a27;
+    --ink: #f1eee6;
+    --muted: #bbb7ac;
+    --line: #3c403a;
+    --accent: #ee9885;
+    --redwash: #45312a;
+    --hover: #343832;
+    --tag: #353931;
+    --note: #36382d;
+    --subtle: #232622;
+  }
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .primary { @apply min-h-11 rounded-lg px-5 py-3 text-sm font-semibold transition-colors; background: #b74334; color: #fff; }
+  .primary:hover { background: #9f382c; }
+  .icon-button { @apply inline-flex size-11 shrink-0 items-center justify-center rounded-lg; }
+  .icon-button:hover { background-color: var(--hover); }
+  .field { @apply rounded-lg border px-3 py-3 text-sm; border-color: var(--line); background: var(--bg); color: var(--ink); }
+  .field::placeholder { color: var(--muted); }
+}
